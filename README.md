@@ -27,6 +27,14 @@
 - оптимізацію БД (індекси, `selectinload`, кеш, пул з'єднань, журнал повільних запитів), метрики Prometheus (`/metrics`), ліміт частоти подій WebSocket, фонові завдання;
 - `Dockerfile` і `render.yaml` для розгортання ([docs/DEPLOY.md](docs/DEPLOY.md)).
 
+## Розгорнутий сервіс
+
+- API: https://carwash-booking-api-fcrc.onrender.com
+- Swagger: https://carwash-booking-api-fcrc.onrender.com/docs
+- Стан: https://carwash-booking-api-fcrc.onrender.com/health
+
+Безкоштовний тариф Render «засинає» після 15 хвилин без запитів, тож перший запит може тривати до хвилини. База даних на Neon.
+
 ## Стек
 
 Python 3.12 · FastAPI · python-socketio · SQLAlchemy 2 · Alembic · PostgreSQL 16 · Pydantic 2 · PyJWT · Argon2id · Prometheus · pytest (Redis — необов'язково)
@@ -36,7 +44,7 @@ Python 3.12 · FastAPI · python-socketio · SQLAlchemy 2 · Alembic · PostgreS
 ## Запуск
 
 ```bash
-git clone <посилання на репозиторій>
+git clone https://github.com/Vasylynahel/carwash-booking-api.git
 cd carwash-booking-api
 
 python -m venv .venv
