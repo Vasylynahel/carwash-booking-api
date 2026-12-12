@@ -106,16 +106,15 @@ stored_name = f"{uuid.uuid4().hex}{ext}"
 **4. «Розумні ціни» (`app/services/pricing_service.py`).**
 
 ```python
-def best_rule(rules, local_start):
-"""Правило з найбільшою знижкою для запису, що починається в local_start (місцевий час)."""
+def best_rule(rules: list[PricingRule], local_start: datetime) -> PricingRule | None:
+    """Правило з найбільшою знижкою для запису, що починається в local_start (місцевий час)."""
     t = local_start.time()
     matching = [
-        r for r in rules
-        if (r.weekday is None or r.weekday == local_start.weekday())
-        and r.start_time <= t < r.end_time
+        r
+        for r in rules
+        if (r.weekday is None or r.weekday == local_start.weekday()) and r.start_time <= t < r.end_time
     ]
     return max(matching, key=lambda r: r.discount_percent, default=None)
-
 
 def apply_discount(base: Decimal, percent: Decimal) -> Decimal:
     return (base * (Decimal(100) - percent) / Decimal(100)).quantize(CENT, rounding=ROUND_HALF_UP)
