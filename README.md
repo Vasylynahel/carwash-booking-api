@@ -22,7 +22,7 @@ Python 3.12 · FastAPI · SQLAlchemy 2 · Alembic · PostgreSQL 16 · Pydantic 2
 ## Запуск
 
 ```bash
-git clone <посилання на репозиторій>
+git clone https://github.com/Vasylynahel/carwash-booking-api.git
 cd carwash-booking-api
 
 python -m venv .venv
@@ -41,8 +41,6 @@ uvicorn app.main:app --reload
 - Swagger UI: http://localhost:8000/docs
 - ReDoc: http://localhost:8000/redoc
 - Перевірка стану: http://localhost:8000/health
-
-Перша міграція, якщо таблиць ще немає: `alembic revision --autogenerate -m "init schema"`, потім `alembic upgrade head`.
 
 ## Тести
 
