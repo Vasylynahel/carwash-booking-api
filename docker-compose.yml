@@ -1,13 +1,14 @@
 services:
   db:
     image: postgres:16
+    restart: unless-stopped
     container_name: carwash-db
     environment:
       POSTGRES_USER: carwash
       POSTGRES_PASSWORD: carwash
       POSTGRES_DB: carwash
     ports:
-      - "5433:5432"   # 5433 на хості, щоб не конфліктувати з локальним Postgres
+      - "5433:5432"
     volumes:
       - carwash-data:/var/lib/postgresql/data
 
