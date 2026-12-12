@@ -2,7 +2,7 @@
 
 Бекенд вебсервісу для запису на автомийку та детейлінг. Це серверна частина, яку я роблю в межах лабораторних робіт з вебпрограмування, а потім використаю в курсовій і кваліфікаційній роботах.
 
-## Що вміє (лабораторні 1 і 2)
+## Що вміє (лабораторна 2)
 
 - каталог послуг, пости, автомобілі клієнтів, користувачі з ролями (клієнт / майстер / адміністратор);
 - запис на **кілька послуг одним візитом** (зв'язок M:N), тривалість і вартість рахуються автоматично;
@@ -30,8 +30,9 @@ Python 3.12 · FastAPI · SQLAlchemy 2 · Alembic · PostgreSQL 16 · Pydantic 2
 ## Запуск
 
 ```bash
-git clone <посилання на репозиторій>
+git clone https://github.com/Vasylynahel/carwash-booking-api.git
 cd carwash-booking-api
+git checkout lab2
 
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
